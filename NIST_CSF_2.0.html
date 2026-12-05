@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIST CSF 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: manual de consulta, claro y preciso, como una guía de campo institucional.
+   IDEA: la rueda del marco NIST CSF 2.0, con Gobernar en el centro, funciona como índice.
+   PICTURE: rueda SVG de seis funciones, cada segmento es un botón que abre su tema.
+   COLOUR and TYPE: banda cielo #4fb3e8, tinta #10223a, naranja #ff7a1a; colores por función. Outfit + Inter.
+   LAYOUT: banda superior con título, buscador y rueda; fila de temas; lector del tema abajo. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mute:light-dark(#4a5b70,#9fb0c4);--line:light-dark(#d9e2ec,#1f3350);--card:light-dark(#f4f8fc,#11223a);--sky:light-dark(#4fb3e8,#123c5e);--skyink:light-dark(#10223a,#e6eef7);--acc:#ff7a1a;--mark:light-dark(#ffe0c4,#6a3a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+html{scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sky);color:var(--skyink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,52px);font-weight:700}
+.hero p.lead{font-size:17px;max-width:58ch;margin:14px 0 22px}
+.sbox{position:relative}
+.sbox label{display:block;font-weight:600;margin-bottom:6px}
+.sbox input{width:100%;font:16px Inter,sans-serif;padding:14px 16px 14px 46px;border-radius:12px;border:2px solid #10223a;background:light-dark(#fff,#0b1726);color:var(--ink);min-height:52px}
+.sbox svg{position:absolute;left:15px;bottom:15px;width:20px;height:20px;pointer-events:none;color:var(--mute)}
+.results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(16,34,58,.25);max-height:420px;overflow:auto;z-index:20;display:none}
+.results.open{display:block}
+.results .hd{padding:10px 14px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.results button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px;min-height:44px}
+.results button:last-child{border-bottom:0}
+.results button[aria-selected=true],.results button:hover{background:var(--card)}
+.results .t{font-weight:600;display:flex;gap:8px;align-items:center}
+.results .s{font-size:14px;color:var(--mute);display:block;margin-top:2px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.hint{font-size:14px;margin-top:10px}
+.hint button{background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));border:1px solid rgba(16,34,58,.25);border-radius:999px;padding:4px 12px;margin:4px 4px 0 0;min-height:32px;font-size:14px}
+.wheel{width:100%;max-width:440px;margin-inline:auto;aspect-ratio:1}
+.wheel svg{width:100%;height:100%;display:block}
+.wheel .seg{cursor:pointer;transition:transform .2s;transform-origin:220px 220px}
+.wheel .seg:hover,.wheel .seg:focus-visible{transform:scale(1.035);outline:none}
+.wheel text{font:600 15px Outfit,sans-serif;fill:#fff;pointer-events:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.wheel{max-width:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>NIST CSF 2.0</h1>
+   <p class="lead">Manual de consulta del Marco de Ciberseguridad 2.0 del NIST: principios, las seis funciones, categorías del núcleo, niveles, perfiles y glosario. Escribe una palabra para encontrar todo lo relacionado.</p>
+   <div class="sbox" role="combobox" aria-expanded="false" aria-owns="res" id="combo">
+    <label for="q">Buscar en el manual</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Ej.: riesgo, cifrado, respaldo, MFA…" aria-controls="res">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <div class="results" id="res" role="listbox"></div>
+   </div>
+   <div class="hint">Búsquedas frecuentes:
+    <button data-q="riesgo">riesgo</button><button data-q="incidente">incidente</button><button data-q="cifrado">cifrado</button><button data-q="proveedores">proveedores</button><button data-q="respaldo">respaldo</button>
+   </div>
+  </div>
+  <div class="wheel"><svg id="wheel" viewBox="0 0 440 440" role="group" aria-label="Rueda de las seis funciones"></svg></div>
+ </div>
+</header>
+
+<style>
+.topics h2{font-size:32px;margin-bottom:6px}
+.topics .sub{color:var(--mute);margin:0 0 22px}
+.grp{margin-top:22px}
+.grp h3{font-size:18px;color:var(--mute);font-weight:600;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tb{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px;transition:border-color .15s,transform .15s}
+.tb:hover{border-color:var(--c,var(--acc));transform:translateY(-2px)}
+.tb[aria-current=true]{border-color:var(--c,var(--acc));box-shadow:inset 0 0 0 1px var(--c,var(--acc))}
+.tb .ic{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font:700 13px Outfit,sans-serif;background:var(--c,var(--acc))}
+.tb b{display:block;font-family:Outfit,sans-serif;font-weight:600;font-size:16px;line-height:1.25}
+.tb small{display:block;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.35}
+</style>
+<section class="band topics">
+ <div class="wrap">
+  <h2>Temas del manual</h2>
+  <p class="sub">Pulsa un tema para leerlo. Los temas marcados como «complementario» amplían el documento base con la estructura oficial del marco.</p>
+  <div id="groups"></div>
+ </div>
+</section>
+
+<style>
+.reader{background:var(--card);border-top:1px solid var(--line)}
+.reader .wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(20px,4vw,48px)}
+article{max-width:72ch}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:10px}
+.tag{font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid var(--line);background:var(--bg)}
+.tag.doc{border-color:#2e9e5b;color:light-dark(#1f7a44,#7fd6a2)}
+.tag.comp{border-color:var(--acc);color:light-dark(#b0500c,#ffb27a)}
+article h2{font-size:clamp(32px,4.5vw,44px);margin-bottom:16px;display:flex;gap:14px;align-items:center}
+article h2 .sw{width:16px;height:44px;border-radius:5px;flex:none}
+article h3{font-size:20px;margin:26px 0 8px}
+article p,article li{font-size:17px}
+article ul{padding-left:1.2em}
+.cats{display:grid;gap:10px;margin:10px 0;padding:0;list-style:none}
+.cats li{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;font-size:16px}
+.cats code{font:600 14px Outfit,sans-serif;background:var(--c);color:#fff;border-radius:6px;padding:2px 7px;margin-right:8px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:28px}
+aside h3{font-size:16px;margin-bottom:10px}
+aside nav{display:grid;gap:6px;position:sticky;top:20px}
+aside button{display:flex;gap:8px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;min-height:40px;font-size:15px}
+aside button:hover,aside button[aria-current=true]{background:var(--bg)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.pn button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px}
+@media(max-width:860px){.reader .wrap{grid-template-columns:1fr}aside{display:none}}
+</style>
+<section class="band reader" id="lector">
+ <div class="wrap">
+  <article id="art" aria-live="polite"></article>
+  <aside><nav id="side" aria-label="Todos los temas"></nav></aside>
+ </div>
+</section>
+
+<style>
+footer{font-size:14px;color:var(--mute)}
+</style>
+<footer class="band"><div class="wrap">Contenido base: documento «NIST CSF 2.0» proporcionado. Los temas complementarios resumen la estructura publicada por NIST (CSWP 29, febrero de 2024); consulta nist.gov/cyberframework para el texto oficial completo.</div></footer>
+
+<script>
+{
+const C={GV:'#d39a00',ID:'#2a7de1',PR:'#7b4fc9',DE:'#e07a10',RS:'#d9443b',RC:'#2e9e5b',GEN:'#10223a',CIA:'#0d7680',CMP:'#ff7a1a'};
+const cat=(k,list)=>'<ul class="cats" style="--c:'+C[k]+'">'+list.map(([c,n,d])=>'<li><code>'+c+'</code><b>'+n+'.</b> '+d+'</li>').join('')+'</ul>';
+const T=[
+{id:'que-es',g:'Fundamentos',ic:'?',k:'GEN',f:'doc',t:'¿Qué es NIST CSF 2.0?',s:'Definición y propósito del marco',
+h:`<p><b>NIST CSF 2.0</b> significa <b>National Institute of Standards and Technology Cybersecurity Framework 2.0</b> (Marco de Ciberseguridad 2.0 del Instituto Nacional de Normas y Tecnología).</p><p>Es una guía <b>voluntaria y basada en riesgos</b>, publicada en <b>febrero de 2024</b>, que ayuda a organizaciones de cualquier tamaño o sector a gestionar y reducir sus riesgos de ciberseguridad.</p>`},
+{id:'importancia',g:'Fundamentos',ic:'!',k:'GEN',f:'doc',t:'Importancia',s:'Por qué adoptar un enfoque estructurado',
+h:`<p>Sin un enfoque estructurado, las decisiones de seguridad tienden a ser reactivas, sin documentar y difíciles de justificar.</p><h3>Consecuencias para el negocio</h3><ul><li>Auditorías fallidas.</li><li>Primas más altas o cobertura denegada por las aseguradoras cibernéticas.</li><li>Exposición regulatoria.</li><li>Costo reputacional de una brecha para la que no se pudo demostrar preparación.</li></ul><h3>Cómo lo aborda la guía de NIST</h3><ul><li><b>Establece estándares comunes:</b> startups, agencias federales y todos los demás trabajan desde la misma referencia, así que tu programa es comprensible para auditores y socios.</li><li><b>Refleja la colaboración global:</b> NIST desarrolla sus lineamientos con gobiernos, universidades y empresas privadas, por eso tiene peso en distintos países e industrias.</li><li><b>Centra la gestión de riesgos:</b> el marco vincula los controles con el riesgo real, así que inviertes donde realmente importa.</li></ul>`},
+{id:'confidencialidad',g:'Los 3 principios',ic:'C',k:'CIA',f:'doc',t:'Confidencialidad',s:'Solo acceden personas o sistemas autorizados',
+h:`<p>Garantiza que solo las personas o sistemas autorizados puedan ver o acceder a la información.</p><h3>Cómo se logra</h3><ul><li>Contraseñas</li><li>Cifrado</li><li>Controles de acceso</li></ul>`},
+{id:'integridad',g:'Los 3 principios',ic:'I',k:'CIA',f:'doc',t:'Integridad',s:'Datos exactos, completos y sin alteraciones',
+h:`<p>Asegura que los datos sean exactos, completos y no hayan sido alterados o borrados sin autorización.</p><h3>Cómo se protege</h3><ul><li>Firmas digitales</li><li>Hashing</li><li>Control de versiones</li></ul>`},
+{id:'disponibilidad',g:'Los 3 principios',ic:'D',k:'CIA',f:'doc',t:'Disponibilidad',s:'Información accesible cuando se necesita',
+h:`<p>Garantiza que la información y los sistemas estén listos y accesibles cuando los usuarios autorizados los necesiten.</p><h3>De qué depende</h3><ul><li>Respaldos</li><li>Redundancia</li><li>Mantenimiento</li></ul>`},
+{id:'funciones',g:'Las seis funciones',ic:'6',k:'GEN',f:'doc',t:'Las seis funciones',s:'Visión general del núcleo del marco',
+h:`<p>El núcleo del marco de ciberseguridad de NIST se organiza en <b>seis funciones</b> que, en conjunto, describen un programa de seguridad completo. Cada una es una <b>categoría de resultados</b>, no una lista de productos a comprar.</p><ul><li><b>Gobernar (GV)</b>: marca el rumbo que siguen las otras cinco.</li><li><b>Identificar (ID)</b>: inventario de activos, datos y riesgos.</li><li><b>Proteger (PR)</b>: salvaguardas ajustadas al riesgo.</li><li><b>Detectar (DE)</b>: monitoreo continuo y alertas.</li><li><b>Responder (RS)</b>: plan y acciones ante incidentes.</li><li><b>Recuperar (RC)</b>: restauración de sistemas y operaciones.</li></ul>`},
+{id:'gobernar',g:'Las seis funciones',ic:'GV',k:'GV',f:'doc',t:'Gobernar',s:'Estrategia, apetito de riesgo y políticas',
+h:`<p>Define tu estrategia de gestión de riesgos, tu apetito de riesgo y tus políticas de seguridad, y nombra a un responsable a nivel ejecutivo para la ciberseguridad.</p><p>Documenta cómo se toman las decisiones de seguridad y quién es responsable cuando algo falla. Gobernar marca el rumbo que siguen las otras cinco funciones.</p><h3>Categorías del marco oficial</h3>`+cat('GV',[['GV.OC','Contexto organizacional','Misión, partes interesadas, requisitos legales y dependencias que influyen en las decisiones de riesgo.'],['GV.RM','Estrategia de gestión de riesgos','Prioridades, tolerancia y apetito de riesgo establecidos y comunicados.'],['GV.RR','Roles, responsabilidades y autoridades','Quién rinde cuentas y quién decide en ciberseguridad.'],['GV.PO','Política','Políticas de ciberseguridad definidas, comunicadas y aplicadas.'],['GV.OV','Supervisión','Revisión de resultados de la estrategia para ajustarla.'],['GV.SC','Gestión de riesgos de la cadena de suministro','Control del riesgo que aportan proveedores y terceros.']])},
+{id:'identificar',g:'Las seis funciones',ic:'ID',k:'ID',f:'doc',t:'Identificar',s:'Inventario de activos, datos y cadena de suministro',
+h:`<p>Crea y mantén un inventario de tus activos, dispositivos, cuentas de usuario, flujos de datos e integraciones de terceros, y mapea dónde viven y se mueven los datos sensibles.</p><p>Incluye el riesgo de la cadena de suministro, ya que los atacantes suelen aprovechar las debilidades de los proveedores.</p><p>Asigna a cada sistema y conjunto de datos un responsable encargado de su acceso, actualizaciones y riesgo, porque los activos que nadie posee rara vez se protegen.</p><h3>Categorías del marco oficial</h3>`+cat('ID',[['ID.AM','Gestión de activos','Hardware, software, servicios, datos y personas inventariados según su importancia.'],['ID.RA','Evaluación de riesgos','Vulnerabilidades, amenazas, probabilidad e impacto entendidos.'],['ID.IM','Mejora','Lecciones de evaluaciones, ejercicios e incidentes que mejoran el programa.']])},
+{id:'proteger',g:'Las seis funciones',ic:'PR',k:'PR',f:'doc',t:'Proteger',s:'MFA, parches, privilegio mínimo, cifrado',
+h:`<p>Ajusta las salvaguardas a tu nivel de riesgo: <a href="https://www.huntress.com/es/blog/what-is-multi-factor-authentication">autenticación multifactor</a> (MFA) en todas partes, contraseñas seguras, parches regulares y la aplicación del privilegio mínimo.</p><p>Suma protección de endpoints, segmenta tu red para limitar el movimiento lateral y cifra los datos sensibles en reposo y en tránsito.</p><p>Capacita a los empleados para reconocer el <a href="https://www.huntress.com/es/use-cases/phishing">phishing</a> y otros ataques de ingeniería social.</p><h3>Categorías del marco oficial</h3>`+cat('PR',[['PR.AA','Gestión de identidades, autenticación y control de acceso','Acceso limitado a usuarios, servicios y equipos autorizados.'],['PR.AT','Concienciación y capacitación','Personal formado para actuar con criterio de seguridad.'],['PR.DS','Seguridad de los datos','Confidencialidad, integridad y disponibilidad de los datos.'],['PR.PS','Seguridad de plataformas','Hardware, software y servicios configurados y mantenidos de forma segura.'],['PR.IR','Resiliencia de la infraestructura tecnológica','Arquitectura que soporta la operación ante fallos o ataques.']])},
+{id:'detectar',g:'Las seis funciones',ic:'DE',k:'DE',f:'doc',t:'Detectar',s:'Monitoreo continuo, registros y alertas',
+h:`<p>Las amenazas se mueven demasiado rápido para una revisión manual, así que el <b>monitoreo continuo</b> es esencial.</p><p>Centraliza y correlaciona los registros, y genera alertas ante inicios de sesión sospechosos, escalada de privilegios y transferencias de datos inusuales.</p><p>Los equipos sin capacidad para una caza de amenazas las 24 horas pueden apoyarse en un <a href="https://www.huntress.com/es/why-huntress/24-7-soc">centro de operaciones de seguridad (SOC)</a> disponible 24/7.</p><h3>Categorías del marco oficial</h3>`+cat('DE',[['DE.CM','Monitoreo continuo','Redes, sistemas, personas y proveedores vigilados para hallar eventos adversos.'],['DE.AE','Análisis de eventos adversos','Anomalías e indicadores analizados para caracterizar eventos y detectar incidentes.']])},
+{id:'responder',g:'Las seis funciones',ic:'RS',k:'RS',f:'doc',t:'Responder',s:'Plan de respuesta a incidentes y simulacros',
+h:`<p>Documenta un <a href="https://www.huntress.com/es/blog/incident-response-planning-basics">plan de respuesta a incidentes</a> que indique quién investiga, quién se comunica con las partes interesadas y quién decide poner sistemas fuera de línea.</p><p>Define los pasos para <b>contención, erradicación y recuperación</b>. Realiza ejercicios de simulación al menos trimestralmente, y haz un análisis honesto de cada incidente para que el plan mejore.</p><h3>Categorías del marco oficial</h3>`+cat('RS',[['RS.MA','Gestión de incidentes','Respuesta iniciada, priorizada y coordinada.'],['RS.AN','Análisis de incidentes','Investigación para entender causa y alcance.'],['RS.CO','Reporte y comunicación de la respuesta','Coordinación con partes internas y externas, incluidas las exigidas por ley.'],['RS.MI','Mitigación de incidentes','Acciones para contener y erradicar el incidente.']])},
+{id:'recuperar',g:'Las seis funciones',ic:'RC',k:'RC',f:'doc',t:'Recuperar',s:'Respaldos probados, RTO y restauración',
+h:`<p>Prueba tus copias de seguridad, fija <a href="https://www.huntress.com/es/cybersecurity-101/topic/recovery-time-objective">objetivos de tiempo de recuperación</a> (RTO) para los sistemas críticos y documenta la secuencia de restauración antes de necesitarla.</p><p>Prueba los planes de recuperación frente a ransomware, interrupciones y desastres. Sabe qué sistemas restaurar primero y cómo verificarás la integridad de los datos antes de declarar que las operaciones volvieron a la normalidad.</p><h3>Categorías del marco oficial</h3>`+cat('RC',[['RC.RP','Ejecución del plan de recuperación','Restauración de activos y operaciones afectados.'],['RC.CO','Comunicación de la recuperación','Avances de la restauración coordinados con las partes interesadas.']])},
+{id:'nucleo',g:'Referencia complementaria',ic:'N',k:'CMP',f:'comp',t:'Estructura del núcleo',s:'Funciones, categorías y subcategorías',
+h:`<p>El núcleo (<i>CSF Core</i>) es una jerarquía de resultados de ciberseguridad:</p><ul><li><b>6 funciones</b>: Gobernar, Identificar, Proteger, Detectar, Responder y Recuperar.</li><li><b>22 categorías</b>: grupos de resultados dentro de cada función (por ejemplo, ID.AM Gestión de activos).</li><li><b>106 subcategorías</b>: resultados técnicos y de gestión más concretos (por ejemplo, ID.AM-01).</li></ul><h3>Recursos de apoyo</h3><ul><li><b>Referencias informativas</b>: vínculos con otras normas y controles (por ejemplo, NIST SP 800-53 o ISO/IEC 27001).</li><li><b>Ejemplos de implementación</b>: acciones ilustrativas para lograr cada subcategoría.</li><li><b>Guías de inicio rápido</b>: material breve para perfiles concretos, como pequeñas empresas.</li></ul>`},
+{id:'niveles',g:'Referencia complementaria',ic:'1-4',k:'CMP',f:'comp',t:'Niveles (Tiers)',s:'Rigor de la gestión de riesgos, del 1 al 4',
+h:`<p>Los niveles describen el grado de rigor con que una organización gobierna y gestiona sus riesgos de ciberseguridad. No son una certificación ni una escala de madurez obligatoria.</p><ul><li><b>Nivel 1 – Parcial:</b> gestión ad hoc y reactiva, con poca conciencia del riesgo.</li><li><b>Nivel 2 – Informado por el riesgo:</b> hay conciencia del riesgo, pero las prácticas no están formalizadas en toda la organización.</li><li><b>Nivel 3 – Repetible:</b> prácticas aprobadas como política y aplicadas de forma consistente.</li><li><b>Nivel 4 – Adaptativo:</b> mejora continua basada en lecciones aprendidas e indicadores, adaptándose a amenazas cambiantes.</li></ul>`},
+{id:'perfiles',g:'Referencia complementaria',ic:'P',k:'CMP',f:'comp',t:'Perfiles',s:'Perfil actual vs. perfil objetivo',
+h:`<p>Un perfil describe la postura de ciberseguridad de una organización en términos de los resultados del núcleo.</p><ul><li><b>Perfil actual:</b> qué resultados se logran hoy y en qué medida.</li><li><b>Perfil objetivo:</b> qué resultados se desean alcanzar según los objetivos y el riesgo.</li><li><b>Perfiles comunitarios:</b> líneas base compartidas por un sector o grupo con necesidades similares.</li></ul><h3>Ciclo de uso</h3><ul><li>Definir el alcance del perfil.</li><li>Reunir la información necesaria.</li><li>Crear los perfiles actual y objetivo.</li><li>Analizar las brechas y crear un plan de acción.</li><li>Implementar el plan y actualizar el perfil.</li></ul>`},
+{id:'glosario',g:'Referencia complementaria',ic:'A–Z',k:'CMP',f:'comp',t:'Glosario',s:'Términos clave usados en el manual',
+h:`<ul><li><b>Apetito de riesgo:</b> nivel de riesgo que la organización está dispuesta a aceptar para cumplir sus objetivos.</li><li><b>Cadena de suministro:</b> proveedores y terceros cuyos productos o servicios pueden introducir riesgos.</li><li><b>Cifrado:</b> transformación de datos para que solo quien tenga la clave pueda leerlos.</li><li><b>Endpoint:</b> dispositivo final (equipo, servidor, móvil) conectado a la red.</li><li><b>Escalada de privilegios:</b> obtención indebida de permisos superiores.</li><li><b>Hashing:</b> resumen matemático que permite comprobar si un dato fue alterado.</li><li><b>Ingeniería social:</b> manipulación de personas para obtener acceso o información.</li><li><b>MFA:</b> autenticación multifactor; exige dos o más pruebas de identidad.</li><li><b>Movimiento lateral:</b> desplazamiento de un atacante de un sistema a otro dentro de la red.</li><li><b>Phishing:</b> engaño, normalmente por correo, para robar credenciales o instalar malware.</li><li><b>Privilegio mínimo:</b> dar a cada usuario solo los permisos que necesita.</li><li><b>Ransomware:</b> malware que cifra datos y exige un pago por liberarlos.</li><li><b>RTO:</b> objetivo de tiempo de recuperación; tiempo máximo aceptable para restaurar un sistema.</li><li><b>SOC:</b> centro de operaciones de seguridad que vigila y responde a amenazas.</li></ul>`}
+];
+const $=s=>document.querySelector(s);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ')};
+T.forEach(x=>{x.txt=plain(x.h);x.n=norm(x.t+' '+x.s+' '+x.g+' '+x.txt)});
+const col=x=>C[x.k];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* grupos de botones */
+const groups=[...new Set(T.map(x=>x.g))];
+$('#groups').innerHTML=groups.map(g=>'<div class="grp"><h3>'+g+'</h3><div class="grid">'+T.filter(x=>x.g===g).map(x=>'<button class="tb" data-id="'+x.id+'" style="--c:'+col(x)+'"><span class="ic">'+x.ic+'</span><span><b>'+x.t+'</b><small>'+x.s+'</small></span></button>').join('')+'</div></div>').join('');
+$('#side').innerHTML='<h3>Todos los temas</h3>'+T.map(x=>'<button data-id="'+x.id+'"><span class="dot" style="background:'+col(x)+'"></span>'+x.t+'</button>').join('');
+
+/* rueda */
+const W=$('#wheel'),cx=220,cy=220,r1=96,r2=210,outer=['identificar','proteger','detectar','responder','recuperar'];
+const pt=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+let svg='';
+outer.forEach((id,i)=>{const x=T.find(t=>t.id===id),g=0.025,a0=-Math.PI/2+i*2*Math.PI/5+g,a1=-Math.PI/2+(i+1)*2*Math.PI/5-g;
+ const [x1,y1]=pt(r2,a0),[x2,y2]=pt(r2,a1),[x3,y3]=pt(r1+6,a1),[x4,y4]=pt(r1+6,a0),am=(a0+a1)/2,[tx,ty]=pt((r1+r2)/2+4,am);
+ svg+='<g class="seg" tabindex="0" role="button" aria-label="'+x.t+'" data-id="'+id+'"><path d="M'+x1+' '+y1+'A'+r2+' '+r2+' 0 0 1 '+x2+' '+y2+'L'+x3+' '+y3+'A'+(r1+6)+' '+(r1+6)+' 0 0 0 '+x4+' '+y4+'Z" fill="'+col(x)+'"/><text x="'+tx+'" y="'+(ty-4)+'" text-anchor="middle">'+x.t+'</text><text x="'+tx+'" y="'+(ty+15)+'" text-anchor="middle" style="font-size:13px;opacity:.85">'+x.ic+'</text></g>';});
+svg+='<g class="seg" tabindex="0" role="button" aria-label="Gobernar" data-id="gobernar"><circle cx="220" cy="220" r="'+r1+'" fill="'+C.GV+'"/><circle cx="220" cy="220" r="'+(r1-12)+'" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><text x="220" y="216" text-anchor="middle" style="font-size:19px">Gobernar</text><text x="220" y="238" text-anchor="middle" style="font-size:13px;opacity:.85">GV</text></g>';
+W.innerHTML=svg;
+
+/* lector */
+let cur=null,lastQ='';
+function hl(root,q){if(!q)return;const terms=norm(q).split(/\s+/).filter(w=>w.length>1);if(!terms.length)return;
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
+ nodes.forEach(n=>{const s=n.nodeValue,ns=norm(s);const hits=[];terms.forEach(t=>{let i=ns.indexOf(t);while(i>-1){hits.push([i,i+t.length]);i=ns.indexOf(t,i+t.length)}});
+  if(!hits.length)return;hits.sort((a,b)=>a[0]-b[0]);const f=document.createDocumentFragment();let p=0;
+  hits.forEach(([a,b])=>{if(a<p)return;f.append(s.slice(p,a));const m=document.createElement('mark');m.textContent=s.slice(a,b);f.append(m);p=b});f.append(s.slice(p));n.replaceWith(f)});}
+function open(id,q,scroll){const i=T.findIndex(x=>x.id===id);if(i<0)return;const x=T[i];cur=id;
+ const prev=T[i-1],next=T[i+1];
+ $('#art').innerHTML='<div class="crumb"><span>'+x.g+'</span><span class="tag '+x.f+'">'+(x.f==='doc'?'Documento base':'Complementario')+'</span></div><h2><span class="sw" style="background:'+col(x)+'"></span>'+x.t+'</h2>'+x.h+
+ (x.f==='comp'?'<p class="note">Tema complementario: resume la estructura oficial del NIST CSF 2.0 y no forma parte del documento base.</p>':'')+
+ '<div class="pn">'+(prev?'<button data-id="'+prev.id+'">← '+prev.t+'</button>':'<span></span>')+(next?'<button data-id="'+next.id+'">'+next.t+' →</button>':'')+'</div>';
+ hl($('#art'),q);
+ document.querySelectorAll('[data-id]').forEach(b=>b.toggleAttribute('aria-current',false));
+ document.querySelectorAll('.tb[data-id="'+id+'"],aside [data-id="'+id+'"]').forEach(b=>b.setAttribute('aria-current','true'));
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ if(scroll){const m=$('#art mark');(m||$('#lector')).scrollIntoView({behavior:'smooth',block:m?'center':'start'})}}
+
+/* buscador */
+const q=$('#q'),res=$('#res'),combo=$('#combo');let hits=[],sel=-1;
+function snip(x,terms){const nt=norm(x.txt);let i=-1;for(const t of terms){i=nt.indexOf(t);if(i>-1)break}
+ if(i<0)return esc(x.s);const a=Math.max(0,i-50),b=Math.min(x.txt.length,i+90);let s=(a?'…':'')+x.txt.slice(a,b)+(b<x.txt.length?'…':'');
+ let out=esc(s);terms.forEach(t=>{out=out.replace(new RegExp('('+[...t].map(c=>'['+c.replace(/[-\]\\^]/g,'\\$&')+({a:'áà',e:'éè',i:'íì',o:'óò',u:'úüù',n:'ñ'}[c]||'')+']').join('')+')','gi'),'<mark>$1</mark>')});return out}
+function search(){const v=q.value.trim();lastQ=v;const terms=norm(v).split(/\s+/).filter(w=>w.length>1);
+ if(!terms.length){res.classList.remove('open');combo.setAttribute('aria-expanded','false');return}
+ hits=T.map(x=>{let sc=0;for(const t of terms){if(!x.n.includes(t))return null;if(norm(x.t).includes(t))sc+=10;sc+=x.n.split(t).length-1}return{x,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc);
+ sel=hits.length?0:-1;
+ res.innerHTML='<div class="hd">'+(hits.length?hits.length+' tema'+(hits.length>1?'s':'')+' con «'+esc(v)+'» — elige cuál consultar':'Sin resultados para «'+esc(v)+'». Prueba con otra palabra.')+'</div>'+
+ hits.map((h,i)=>'<button role="option" aria-selected="'+(i===sel)+'" data-id="'+h.x.id+'"><span class="t"><span class="dot" style="background:'+col(h.x)+'"></span>'+h.x.t+'</span><span class="s">'+snip(h.x,terms)+'</span></button>').join('');
+ res.classList.add('open');combo.setAttribute('aria-expanded','true')}
+function mark(){res.querySelectorAll('[role=option]').forEach((b,i)=>{b.setAttribute('aria-selected',i===sel);if(i===sel)b.scrollIntoView({block:'nearest'})})}
+q.addEventListener('input',search);
+q.addEventListener('focus',()=>{if(q.value.trim())search()});
+q.addEventListener('keydown',e=>{if(!res.classList.contains('open'))return;
+ if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(hits.length-1,sel+1);mark()}
+ else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);mark()}
+ else if(e.key==='Enter'&&sel>-1){e.preventDefault();res.classList.remove('open');open(hits[sel].x.id,lastQ,true)}
+ else if(e.key==='Escape'){res.classList.remove('open')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');
+ if(b){const inRes=!!b.closest('#res');res.classList.remove('open');open(b.dataset.id,inRes?lastQ:'',true);return}
+ const h=e.target.closest('[data-q]');if(h){q.value=h.dataset.q;q.focus();search();return}
+ if(!e.target.closest('.sbox'))res.classList.remove('open')});
+W.addEventListener('keydown',e=>{const g=e.target.closest('.seg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(g.dataset.id,'',true)}});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==cur)open(id,'',true)});
+const start=location.hash.slice(1);open(T.some(x=>x.id===start)?start:'que-es','',false);
+}
+</script>
+</body>
+</html>
